@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube PIP Shortcut",
+  "version": "1.0",
+  "description": "Control YouTube PIP with shortcut",
+  "permissions": [
+    "commands",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {},
+  "commands": {
+    "next-video": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+1"
+      },
+      "description": "Play next YouTube video",
+      "global": true
+    }
+  }
+}
