@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "YouTube PIP Shortcut",
+  "name": "Shorts Skipper",
   "version": "1.0",
-  "description": "Control YouTube PIP with shortcut",
+  "description": "Skip to the next YouTube Shorts with a shortcut, or auto-advance when a Short ends.",
   "permissions": [
     "commands",
     "tabs",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "host_permissions": [
     "https://www.youtube.com/*"
@@ -20,8 +21,18 @@
       "suggested_key": {
         "default": "Ctrl+Shift+1"
       },
-      "description": "Play next YouTube video",
+      "description": "Skip to the next Short",
       "global": true
     }
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
 }

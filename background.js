@@ -37,3 +37,18 @@ chrome.commands.onCommand.addListener(async (command) => {
     console.error("Execution failed:", e.message);
   }
 });
+
+async function renderBadge() {
+  const { autoNext } = await chrome.storage.local.get({ autoNext: false });
+  await chrome.action.setBadgeText({ text: autoNext ? "ON" : "" });
+  await chrome.action.setTitle({ title: `Auto-next: ${autoNext ? "on" : "off"}` });
+}
+
+chrome.action.onClicked.addListener(async () => {
+  const { autoNext } = await chrome.storage.local.get({ autoNext: false });
+  await chrome.storage.local.set({ autoNext: !autoNext });
+  await renderBadge();
+});
+
+chrome.runtime.onStartup.addListener(renderBadge);
+chrome.runtime.onInstalled.addListener(renderBadge);
