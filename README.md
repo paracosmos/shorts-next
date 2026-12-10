@@ -1,13 +1,15 @@
 # shorts-next
 
-Chrome extension to skip to the next YouTube Shorts video via keyboard shortcut (`next-video`), prioritizing PiP or audible tabs.
+A Chrome extension that skips to the next YouTube Shorts video with a global keyboard shortcut.
 
-## How It Works
-- Finds open `https://www.youtube.com/shorts/*` tabs.
-- Targets the tab currently in **Picture-in-Picture (PiP)** mode first, then an **audible** tab, or falls back to the first matching tab.
-- Clicks the `#navigation-button-down button` control, falling back to dispatching an `ArrowDown` key event.
+## Features
+- Default shortcut: `Ctrl+Shift+1` (global, works even when Chrome is not focused)
+- Targets the Shorts tab in Picture-in-Picture first, then an audible tab, then the first Shorts tab
 
-## Setup
+## Installation
 1. Open `chrome://extensions` and enable **Developer mode**.
-2. Click **Load unpacked** and select this repository folder.
-3. Configure the `next-video` shortcut in `chrome://extensions/shortcuts`.
+2. Click **Load unpacked** and select this folder.
+3. Change the shortcut at `chrome://extensions/shortcuts` if needed.
+
+## License
+[MIT](LICENSE)
