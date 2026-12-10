@@ -12,6 +12,17 @@ function goNext() {
   (document.activeElement || document.body).dispatchEvent(new KeyboardEvent("keydown", opts));
 }
 
-document.addEventListener("ended", () => {
+const lastTime = new WeakMap();
+
+function onFinish() {
   if (enabled && location.pathname.startsWith("/shorts/")) goNext();
+}
+
+document.addEventListener("timeupdate", (e) => lastTime.set(e.target, e.target.currentTime), true);
+
+// YouTube toggles video.loop: without it the video fires "ended", with it the video seeks back to 0.
+document.addEventListener("ended", onFinish, true);
+document.addEventListener("seeking", (e) => {
+  const v = e.target;
+  if (v.currentTime < 0.5 && (lastTime.get(v) ?? 0) >= v.duration - 1) onFinish();
 }, true);
